@@ -44,9 +44,12 @@ class AuthController extends Controller
     {
         // role is not read from the request: new users always get the default role.
         $validated = $request->validate([
-            'name'     => 'required|string|max:255',
-            'email'    => 'required|email|max:255|unique:users,email',
-            'password' => 'required|string|min:8|confirmed',
+            'name'                  => 'required|string|max:255',
+            'email'                 => 'required|email|max:255|unique:users,email',
+            'password'              => 'required|string|min:8',
+            'password_confirmation' => 'required|same:password',
+        ], [
+            'password_confirmation.same' => 'The password field confirmation does not match.',
         ]);
 
         $user = User::create($validated);
