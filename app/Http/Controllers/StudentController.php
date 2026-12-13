@@ -8,10 +8,48 @@ use Illuminate\Validation\Rule;
 
 class StudentController extends Controller
 {
+    private const PER_PAGE = 2;
+
+    // Only returns the page. The students are loaded by fetch() from data().
     public function index()
     {
-        return view('student.list', [
-            'students' => Student::all(),
+        return view('student.list');
+    }
+
+    public function data(Request $request)
+    {
+        $validated = $request->validate([
+            'search' => 'nullable|string|max:255',
+            'page'   => 'nullable|integer|min:1',
+        ]);
+
+        $search = $validated['search'] ?? null;
+        $page = (int) ($validated['page'] ?? 1);
+
+        $query = Student::query();
+
+        if ($search) {
+            $query->where(function ($query) use ($search) {
+                $query->where('name', 'like', "%{$search}%")
+                    ->orWhere('email', 'like', "%{$search}%")
+                    ->orWhere('phone', 'like', "%{$search}%");
+            });
+        }
+
+        // There is always at least one page, even when nothing matches.
+        $lastPage = max(1, (int) ceil($query->count() / self::PER_PAGE));
+        $page = min($page, $lastPage);
+
+        $students = $query
+            ->orderBy('id')
+            ->skip(($page - 1) * self::PER_PAGE)
+            ->take(self::PER_PAGE)
+            ->get();
+
+        return response()->json([
+            'students'     => $students,
+            'current_page' => $page,
+            'last_page'    => $lastPage,
         ]);
     }
 

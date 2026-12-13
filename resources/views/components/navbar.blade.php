@@ -22,6 +22,7 @@
                class="{{ request()->routeIs('students.*') ? 'active' : '' }}">
                 Students
             </a>
+            <span class="user-name">{{ auth()->user()->name }} ({{ auth()->user()->role }})</span>
             <form action="{{ route('logout') }}" method="POST" class="inline-form">
                 @csrf
                 <button type="submit" class="btn">Log Out</button>

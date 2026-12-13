@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 
 class AdminSeeder extends Seeder
 {
@@ -15,7 +16,7 @@ class AdminSeeder extends Seeder
             ['email' => 'admin@example.com'],
             [
                 'name'     => 'Admin',
-                'password' => Hash::make('Admin@123'),
+                'password' => Hash::make(config('app.seed_admin_password') ?: Str::password()),
                 'role'     => 'admin',
             ]
         );
