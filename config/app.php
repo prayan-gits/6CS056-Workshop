@@ -125,6 +125,5 @@ return [
 
     // Passwords for the seeded accounts, kept in .env so they are never committed.
     'seed_admin_password' => env('SEED_ADMIN_PASSWORD'),
-    'seed_user_password' => env('SEED_USER_PASSWORD'),
 
 ];

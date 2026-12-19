@@ -1,31 +1,38 @@
 <x-layouts.app title="Students">
-    <h1>Students</h1>
-    <a href="{{ route('students.create') }}" class="btn">Create Student</a>
-
-    <div class="form-group search-box">
-        <label for="student-search">Search Students</label>
-        <input type="search" id="student-search" placeholder="Search students..." autocomplete="off">
+    <div class="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+            <h1 class="page-title">Students</h1>
+            <p class="mt-1 text-sm text-gray-600">View, search and manage student records.</p>
+        </div>
+        <a href="{{ route('students.create') }}" class="btn btn-primary">Create Student</a>
     </div>
 
-    <table>
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Phone</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
-        <tbody id="student-table-body">
-            {{-- Students will be loaded using Fetch API --}}
-        </tbody>
-    </table>
+    <div class="max-w-md">
+        <label class="label" for="student-search">Search Students</label>
+        <input type="search" class="input" id="student-search" placeholder="Search students..." autocomplete="off">
+    </div>
 
-    <div id="student-pagination" class="pagination">
-        <button type="button" id="student-previous" class="btn" disabled>Previous</button>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="student-table-body">
+                {{-- Students will be loaded using Fetch API --}}
+            </tbody>
+        </table>
+    </div>
+
+    <div id="student-pagination" class="mt-4 flex items-center gap-3 text-sm">
+        <button type="button" id="student-previous" class="btn btn-secondary btn-sm" disabled>Previous</button>
         <span id="student-page">Page 1</span>
-        <button type="button" id="student-next" class="btn" disabled>Next</button>
+        <button type="button" id="student-next" class="btn btn-secondary btn-sm" disabled>Next</button>
     </div>
 
     <script>
@@ -94,13 +101,13 @@
                         <td>${escapeHtml(student.email)}</td>
                         <td>${escapeHtml(student.phone)}</td>
                         <td>
-                            <a href="/students/${student.id}">View</a>
-                            <a href="/students/${student.id}/edit">Edit</a>
-                            <form action="/students/${student.id}" method="POST" class="inline-form"
+                            <a href="/students/${student.id}" class="btn btn-secondary btn-sm">View</a>
+                            <a href="/students/${student.id}/edit" class="btn btn-secondary btn-sm">Edit</a>
+                            <form action="/students/${student.id}" method="POST" class="inline"
                                   onsubmit="return confirm('Are you sure you want to delete this record?')">
                                 <input type="hidden" name="_token" value="${csrfToken}" autocomplete="off">
                                 <input type="hidden" name="_method" value="DELETE">
-                                <button type="submit" class="btn">Delete</button>
+                                <button type="submit" class="btn btn-danger btn-sm">Delete</button>
                             </form>
                         </td>
                     </tr>

@@ -3,7 +3,6 @@
 namespace Tests\Feature;
 
 use App\Models\User;
-use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -15,7 +14,20 @@ class CourseSearchTest extends TestCase
     {
         parent::setUp();
 
-        $this->seed(DatabaseSeeder::class);
+        User::factory()->create(['email' => 'admin@example.com'])->forceFill(['role' => 'admin'])->save();
+
+        $courses = [
+            'user1@example.com' => ['Laravel Basics', 'Advanced Laravel', 'JavaScript Fundamentals'],
+            'user2@example.com' => ['Laravel API Development', 'Python for Beginners'],
+        ];
+
+        foreach ($courses as $email => $names) {
+            $user = User::factory()->create(['email' => $email]);
+
+            foreach ($names as $name) {
+                $user->courses()->create(['name' => $name, 'duration' => 8, 'fee' => 15000, 'difficulty' => 'Easy']);
+            }
+        }
     }
 
     private function searchAs(string $email, string $search)

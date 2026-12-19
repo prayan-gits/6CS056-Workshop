@@ -2,8 +2,8 @@
 
 namespace Tests\Feature;
 
+use App\Models\Student;
 use App\Models\User;
-use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
@@ -16,8 +16,18 @@ class StudentDataTest extends TestCase
     {
         parent::setUp();
 
-        $this->seed(DatabaseSeeder::class);
-        $this->actingAs(User::firstWhere('email', 'user1@example.com'));
+        // Five students, which gives 3 pages of 2.
+        foreach (['Alex', 'Maya', 'Sam', 'Nina', 'Ravi'] as $name) {
+            Student::create([
+                'name' => $name,
+                'email' => strtolower($name).'@example.com',
+                'phone' => '9800000000',
+                'address' => 'Kathmandu',
+                'date_of_birth' => '2004-01-01',
+            ]);
+        }
+
+        $this->actingAs(User::factory()->create());
     }
 
     public function test_index_does_not_query_students(): void

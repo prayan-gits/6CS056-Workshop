@@ -1,52 +1,59 @@
 <x-layouts.app title="Courses">
-    <h1>Courses</h1>
-    <a href="{{ route('courses.create') }}" class="btn">Create Course</a>
-
-    <div class="form-group search-box">
-        <label for="course-search">Search Courses</label>
-        <input type="search" id="course-search" placeholder="Search by course name..." autocomplete="off">
+    <div class="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+            <h1 class="page-title">Courses</h1>
+            <p class="mt-1 text-sm text-gray-600">View, search and manage your courses.</p>
+        </div>
+        <a href="{{ route('courses.create') }}" class="btn btn-primary">Create Course</a>
     </div>
 
-    <table>
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Name</th>
-                @if(auth()->user()->role === 'admin')
-                    <th>Owner</th>
-                @endif
-                <th>Duration</th>
-                <th>Fee</th>
-                <th>Difficulty</th>
-                <th>Active</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
-        <tbody id="course-results">
-            @forelse($courses as $course)
+    <div class="max-w-md">
+        <label class="label" for="course-search">Search Courses</label>
+        <input type="search" class="input" id="course-search" placeholder="Search by course name..." autocomplete="off">
+    </div>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
                 <tr>
-                    <td>{{ $course->id }}</td>
-                    <td>{{ $course->name }}</td>
+                    <th>ID</th>
+                    <th>Name</th>
                     @if(auth()->user()->role === 'admin')
-                        <td>{{ $course->user->name }}</td>
+                        <th>Owner</th>
                     @endif
-                    <td>{{ $course->duration }} weeks</td>
-                    <td>Rs. {{ number_format($course->fee, 2) }}</td>
-                    <td>{{ $course->difficulty }}</td>
-                    <td>{{ $course->is_active ? 'Yes' : 'No' }}</td>
-                    <td>
-                        <a href="{{ route('courses.show', $course) }}">View</a>
-                        <a href="{{ route('courses.edit', $course) }}">Edit</a>
-                        <x-delete-form :action="route('courses.destroy', $course)" />
-                    </td>
+                    <th>Duration</th>
+                    <th>Fee</th>
+                    <th>Difficulty</th>
+                    <th>Active</th>
+                    <th>Actions</th>
                 </tr>
-            @empty
-                <tr>
-                    <td colspan="8">No courses found.</td>
-                </tr>
-            @endforelse
-        </tbody>
-    </table>
+            </thead>
+            <tbody id="course-results">
+                @forelse($courses as $course)
+                    <tr>
+                        <td>{{ $course->id }}</td>
+                        <td>{{ $course->name }}</td>
+                        @if(auth()->user()->role === 'admin')
+                            <td>{{ $course->user->name }}</td>
+                        @endif
+                        <td>{{ $course->duration }} weeks</td>
+                        <td>Rs. {{ number_format($course->fee, 2) }}</td>
+                        <td>{{ $course->difficulty }}</td>
+                        <td>{{ $course->is_active ? 'Yes' : 'No' }}</td>
+                        <td>
+                            <a href="{{ route('courses.show', $course) }}" class="btn btn-secondary btn-sm">View</a>
+                            <a href="{{ route('courses.edit', $course) }}" class="btn btn-secondary btn-sm">Edit</a>
+                            <x-delete-form :action="route('courses.destroy', $course)" />
+                        </td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="8">No courses found.</td>
+                    </tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
 
     <script>
         const isAdmin = @json(auth()->user()->role === 'admin');
@@ -113,13 +120,13 @@
                     <td>${escapeHtml(course.difficulty)}</td>
                     <td>${course.is_active ? 'Yes' : 'No'}</td>
                     <td>
-                        <a href="/courses/${course.id}">View</a>
-                        <a href="/courses/${course.id}/edit">Edit</a>
-                        <form action="/courses/${course.id}" method="POST" class="inline-form"
+                        <a href="/courses/${course.id}" class="btn btn-secondary btn-sm">View</a>
+                        <a href="/courses/${course.id}/edit" class="btn btn-secondary btn-sm">Edit</a>
+                        <form action="/courses/${course.id}" method="POST" class="inline"
                               onsubmit="return confirm('Are you sure you want to delete this record?')">
                             <input type="hidden" name="_token" value="${csrfToken}" autocomplete="off">
                             <input type="hidden" name="_method" value="DELETE">
-                            <button type="submit" class="btn">Delete</button>
+                            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
                         </form>
                     </td>
                 </tr>
